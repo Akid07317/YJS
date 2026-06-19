@@ -1,0 +1,28 @@
+schools:
+  - id: tsinghua
+    school: 清华大学
+    english_name: Tsinghua University
+    official_domains:
+      - yz.tsinghua.edu.cn
+      - yzbm.tsinghua.edu.cn
+      - tsinghua.edu.cn
+      - cs.tsinghua.edu.cn
+      - sigs.tsinghua.edu.cn
+    priority_colleges:
+      - 计算机科学与技术系
+      - 软件学院
+      - 自动化系
+      - 电子工程系
+      - 交叉信息研究院
+      - 清华大学深圳国际研究生院
+      - 人工智能学院
+      - 集成电路学院
+  - id: pku
+    school: 北京大学
+    english_name: Peking University
+  - id: sjtu
+    school: 上海交通大学
+    english_name: Shanghai Jiao Tong University
+  - id: zju
+    school: 浙江大学
+    english_name: Zhejiang University

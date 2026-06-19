@@ -1,0 +1,253 @@
+
+
+
+
+
+
+<!DOCTYPE HTML>
+<html>
+	<head>
+	    <meta charset="utf-8">
+	    <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
+	    <meta name="format-detection" content="telephone=no"/>
+	    <meta name="renderer" content="webkit" />
+	    <title>综合信息平台</title>
+		
+
+
+
+
+
+
+<link href="/static/xxpt/css/main.css?1.0.5" rel="stylesheet">
+<link rel="stylesheet" href="/static/xxpt/js/swiper/swiper-3.4.2.min.css">
+<script type="text/javascript" src="/static/xxpt/js/jquery-3.6.0.min.js"></script>
+<script defer src="/static/xxpt/js/main.js?1.0.5"></script>
+<script type="text/javascript" src="/static/xxpt/js/TweenMax.min.js"></script>
+<script type="text/javascript" src="/static/xxpt/js/swiper/swiper-3.4.2.jquery.min.js"></script>
+
+
+	</head>
+	<body>
+		<div class="g-headD"></div>
+<div class="g-head">
+    <div class="wal">
+        <a href="/publish/infors" class="logo"></a>
+        <div class="side">
+            <ul>
+                <li class="li_01">
+                   <a href="/index"> 网上报名
+                       </a></li>
+                <li class="li_02">
+                   <a href="https://yz.tsinghua.edu.cn">清华大学研究生招生网
+                       </a></li>
+                </ul>
+        </div>
+        <div class="navA">
+            <span>&#xe601;</span>
+            <span>&#xe61d;</span>
+        </div>
+        <div class="phone-nav">
+            <div class="list">
+                <ul>
+                    <li>
+                        <a href="/publish/s02/s0201/list" class="name">硕士招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s03/s0301/list" class="name on">博士招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s01/s0101/list" class="name">推免招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s04/s0401/list" class="name">港澳台招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s05/s0501/list" class="name">国际招生<span>International Admissions</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="foot">
+               <ul>
+	               <li class="li_01"><a href="">网上报名</a></li>
+	               <li class="li_02"><a href="https://yz.tsinghua.edu.cn">清华大学研究生招生网 </a></li>
+	               <li class="li_03"><a href="/robot/index" target="_blank" rel="noopener">智能客服</a></li>
+	           </ul>
+            </div>
+        </div>
+    </div>
+</div>
+		
+		<div class="p-banner ">
+		    <div class="banner"  style="background-image: url('/static/xxpt/image/p-banner1.jpg')"></div>
+		    <div class="wal">
+		    	
+		    		<div class="row">
+    					<h2>人工智能学院</h2>
+		    			<div class="select"><span id="select-name">
+	人工智能学院</span>
+        <div id="select-layer" class="layer">
+        </div>
+    </div>
+
+<script>
+	(function($) {
+		$(document).ready(function() {
+			getYxs();
+		});
+	})(jQuery);
+	
+	function getYxs() {
+		$.ajax({
+			type: 'post',
+			async: false,
+			url: '/publish/infors/getYxs',
+			dataType: 'json',
+			success: function(data) {
+				if (data) {
+					var html = '';
+					$.each(data,function(key,values){
+						html += '<dl><dt>'+key+'</dt>';
+					    $(values).each(function(){
+					    	var obj = $(this)[0];
+					    	var curMenu = 's03';
+					    	if(curMenu == 's05'){
+					    		html += '<dd><a href="'+getYxsUrl(obj.yxsdm)+'">'+obj.yxsmc+' '+obj.yxsywmc+'</a></dd>';
+					    	}else{
+					    		html += '<dd><a href="'+getYxsUrl(obj.yxsdm)+'">'+obj.yxsmc+'</a></dd>';
+					    	}
+					    });
+					    html += '</dl>';
+					});
+					$('#select-layer').html(html);
+				}
+			}
+		});
+	}
+	
+	function getYxsUrl(yxsdm) {
+		return '/publish/s03/s0301/list?yxsdm='+yxsdm;
+	}
+</script>
+		    		</div>
+		    	
+		        <div class="g-nav">
+	<form action="" method="post" id="listForm">
+    	<input type="hidden" id="pageNoInput" name="pageNo" value="">
+    	<input type="hidden" name="pageSize" value="20">
+    </form>
+    <ul id="menu">
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s02">硕士招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name on" data-val="s03">博士招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s01">推免招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s04">港澳台招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s05">International Admissions<span>国际招生</span></a>
+        </li>
+    </ul>
+</div>
+		        
+		        <div class="curr">
+	<a href="/publish/infors">首页</a><em>→</em>
+	<a href="/publish/infors?yxsdm=094">人工智能学院</a><em>→</em>
+	<a href="/publish/s03/s0301/list?yxsdm=094">
+		博士招生</a><em>→</em>
+	<a href="/publish/s03/s0301/list?yxsdm=094">
+		通知公告</a>
+</div>
+		    </div>
+		</div>
+	
+		<div class="wal notice-show">
+		    <div class="side">
+		
+	        <div class="time">
+	            <b>11</b>
+	            <div>2025.08</div>
+	        </div>
+		
+        <!-- <div class="share">
+            <div class="name">分享</div>
+            <dl>
+                <dd><a href="javascript:" class="iconfont">&#xe61a;</a>
+                    <div class="layer"><img src="image/ewm.jpg" alt=""></div>
+                </dd>
+                <dd><a href="" class="iconfont">&#xe600;</a></dd>
+            </dl>
+        </div> -->
+    </div>
+    <h1 class="title">清华大学人工智能学院 2026年博士生招生综合考核及录取办法</h1>
+
+	
+		
+		
+			<div class="article-title">
+		        <div class="container-fluid">
+		            <div class="article-info">
+		            	
+		            	
+		            		<span>发布者：
+		            		人工智能学院</span>
+		            	
+		            	
+		            	
+		                <span>发布日期：
+		                2025-08-11</span>
+		                <span>浏览量：
+		                6927</span>
+		            </div>
+		        </div>
+		    </div>
+		    <div class="container-fluid">
+		        <div class="article-content">
+		        	
+	            		
+	            		
+	            			<div class="content">
+									<p style="text-indent: 37px; text-align: center;"><span style="font-size: 20px;"><strong><span style="font-family: 宋体;">清华大学人工智能学院</span></strong></span></p><p style="text-wrap: wrap; text-indent: 37px; text-align: center;"><span style="font-size: 20px;"><strong><span style="font-family: 宋体;">2026年博士研究生招生综合考核及录取办法</span></strong><br/></span></p><p style="text-indent: 0em;"><strong><span style="font-size: 18px; font-family: FangSong;">一、资格审查</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">通过材料审查进入综合考核的申请人需进行资格审查。未参加资格审查或资格审查不通过者不准予参加综合考核。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">(1)应届本科生推荐免试攻读博士学位研究生资格审查时间和地点为2025年8月13日-19日在中关村智造大街F座组织开展(具体安排后续邮件通知)</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">(2)公开招考攻读博士学位研究生资格审查将于2025年8月13日-19日通过网络远程形式组织开展(具体安排后续邮件通知)。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">申请人须承诺学历、学位证书、个人及其它报考信息的真实性，存在学术道德、专业伦理、诚实守信等方面问题者，一经查实，取消考试、录取或学习资格。</span></p><p><br/></p><p style="text-indent: 2em;"><strong><span style="font-size: 18px; font-family: FangSong;">应届本科生推荐免试攻读博士学位研究生资格审查时核验下列材料:</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">(1)清华大学2026届本科生推荐免试攻读博士学位研究生</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;1）有效居民身份证</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;2）在学证明（学生证）</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">(2)外校本科生推荐免试攻读博士学位研究生</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;1）有效居民身份证</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;2）在学证明（学生证）</span></p><p style="text-indent: 2em;"><strong><span style="font-size: 18px; font-family: FangSong;">公开招考攻读博士学位研究生资格审查时核验下列材料:</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;1）有效居民身份证</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;2）本科和硕士阶段成绩单</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;3）已获得硕士学位的在职人员出示硕士毕业证书、硕士学位证书</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;其中：与学历相关的应附学信网《教育部学历证书电子注册备案表》或《教育部学籍在线验证报告》；已获学位的应附学信网《中国高等教育学位在线验证报告》；在境外获得的学位证书须经教育部留学服务中心认证，出示认证报告</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;4）国家承认学历的应届硕士毕业生出示学生证</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;5）以同等学力身份报考的申请人出示学士学位证书、在全国核心期刊上发表论文的期刊或获得省部级科技成果奖励证书、已修硕士课程的正式成绩单</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">&nbsp; &nbsp;6）不能在资格审查前获得硕士学位的非学历教育的各类在读硕士专业学位学生以及在职申请硕士学位人员，按上述第5条要求提供资格审查材料</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">申请人需在资格审查时向申请院（系）出示上述证件的原件，由院（系）现场核验。</span></p><p style="text-indent: 0em;"><strong><span style="font-size: 18px; font-family: FangSong;">二、综合考核</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">1.应届本科生推荐免试攻读博士学位研究生：</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">综合考核时间：2025年8月13日-19日</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">综合考核地点：中关村智造大街F座（具体安排后续通过邮件通知）</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">考核形式及考核项目：综合考核主要形式是综合面试。综合面试每位考生不少于20分钟，满分100分。综合面试重点考查申请人在本学科攻读博士学位的基本素养、学术能力、学术志趣等。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">综合考核成绩评定：综合面试由不少于5位专家组成的考评组进行。申请人综合面试成绩为其所在考场全部考评专家评分的算数平均值。综合面试成绩即为综合考核成绩。如有分组将对各组间成绩进行标准化。</span></p><p></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">2.公开招考攻读博士学位研究生</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">综合考核时间：2025年8月13日-19日</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">综合考核形式及考核项目：综合考核将采用网络远程形式</span><span style="font-size: 18px; font-family: FangSong;">（具体安排后续通过邮件通知）。综合考核由综合专业基础考试（笔试，3小时）和综合面试组成。笔试：《人工智能综合知识》，笔试时间为3小时，满分100分，考查人工智能专业基础知识，英语水平及科研潜力。综合面试：每位考生不少于30分钟，满分100分，面试重点考查申请人在本学科攻读博士学位的基本素养、学术能力、学术志趣等。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">综合考核成绩评定：综合考核由笔试和面试两部分组成，笔试占30%，面试占70%。综合面试由不少于5位专家组成的考评组进行，申请人综合面试成绩为其所在考场全部考评专家评分的算数平均值。按照笔试成绩和面试成绩加权后作为申请人综合考核成绩。如有分组将对各组间成绩进行标准化。</span></p><p><br/><br/></p><p><br/></p><p style="text-indent: 0em;"><strong><span style="font-size: 18px; font-family: FangSong;">三、推荐拟录取</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">人工智能学院研究生招生工作领导小组以申请人的综合考核成绩为主要依据，综合考虑具体招生情况和培养条件，并结合当年招生名额确定推荐名单，报学校研究生招生工作领导小组审核批准。</span></p><p style="text-indent: 0em;"><strong><span style="font-size: 18px; font-family: FangSong;">四、其他</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">未尽事宜参见《清华大学2026年博士研究生招生简章》。</span></p><p style="text-indent: 0em;"><strong><span style="font-size: 18px; font-family: FangSong;">五、信息查询、申诉及联系方式</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">对我院（系）2026年博士研究生招生有异议，可以书面形式具名向我院（系）进行申诉，我院（系）的申诉联系方式如下：</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">邮寄地址：北京市海淀区成府路45号中关村智造大街F座3层</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">邮政编码：100083</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">联系电话：010-62788836</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">电子邮箱：collegeai@tsinghua.edu.cn&nbsp;</span></p><p><br/></p><p style="text-align: right;"><br/></p><p style="text-align: right;"><br/></p><p style="text-indent: 2em; text-align: right;"><span style="font-size: 18px; font-family: FangSong;">清华大学人工智能学院</span></p><p style="text-indent: 0em; text-align: right;"><span style="font-size: 18px; font-family: FangSong;">2025年08月11日</span></p>
+						    </div>
+	            		
+	            	
+		            
+		        </div>
+		    </div>
+		</div>
+	
+		<div class="g-foot">
+    <div class="wal">
+        <div class="msg">
+		    
+				            清华大学研究生招生办公室（境内）：010-62782192  yjszb@tsinghua.edu.cn<br>
+				            清华大学研究生招生办公室（港澳台及国际）：010-62781380　grad@tsinghua.edu.cn
+		       </div>
+        <div class="msg">Copyright © 2021 All rights reserved. 清华大学 版权所有</div>
+    </div>
+</div>
+	</body>
+	<script type="text/javascript">
+		$(document).ready(function(){
+			var curXxlb = sessionStorage.getItem("curXxlb");
+			
+			$('#menu li a').click(function() {
+				$(this).addClass('on');
+				$(this).parent().siblings().find('a').removeClass('on');
+				
+				var curKslb = $('#menu li a[class*=on]').attr('data-val');
+				if (curKslb != 'sy') {
+					$('#listForm').attr('action', '/publish/'+curKslb+'/'+ curKslb +'01/list?yxsdm=094');
+					$('#listForm').submit();
+				}
+			});
+			
+		});
+		
+	</script>
+</html>

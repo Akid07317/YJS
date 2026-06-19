@@ -1,0 +1,375 @@
+
+
+
+
+
+
+<!DOCTYPE HTML>
+<html>
+	<head>
+	    <meta charset="utf-8">
+	    <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
+	    <meta name="format-detection" content="telephone=no"/>
+	    <meta name="renderer" content="webkit" />
+	    <title>综合信息平台</title>
+		
+
+
+
+
+
+
+<link href="/static/xxpt/css/main.css?1.0.5" rel="stylesheet">
+<link rel="stylesheet" href="/static/xxpt/js/swiper/swiper-3.4.2.min.css">
+<script type="text/javascript" src="/static/xxpt/js/jquery-3.6.0.min.js"></script>
+<script defer src="/static/xxpt/js/main.js?1.0.5"></script>
+<script type="text/javascript" src="/static/xxpt/js/TweenMax.min.js"></script>
+<script type="text/javascript" src="/static/xxpt/js/swiper/swiper-3.4.2.jquery.min.js"></script>
+
+
+	</head>
+	<body>
+		<div class="g-headD"></div>
+<div class="g-head">
+    <div class="wal">
+        <a href="/publish/infors" class="logo"></a>
+        <div class="side">
+            <ul>
+                <li class="li_01">
+                   <a href="/index"> 网上报名
+                       </a></li>
+                <li class="li_02">
+                   <a href="https://yz.tsinghua.edu.cn">清华大学研究生招生网
+                       </a></li>
+                </ul>
+        </div>
+        <div class="navA">
+            <span>&#xe601;</span>
+            <span>&#xe61d;</span>
+        </div>
+        <div class="phone-nav">
+            <div class="list">
+                <ul>
+                    <li>
+                        <a href="/publish/s02/s0201/list" class="name">硕士招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s03/s0301/list" class="name on">博士招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s01/s0101/list" class="name">推免招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s04/s0401/list" class="name">港澳台招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s05/s0501/list" class="name">国际招生<span>International Admissions</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="foot">
+               <ul>
+	               <li class="li_01"><a href="">网上报名</a></li>
+	               <li class="li_02"><a href="https://yz.tsinghua.edu.cn">清华大学研究生招生网 </a></li>
+	               <li class="li_03"><a href="/robot/index" target="_blank" rel="noopener">智能客服</a></li>
+	           </ul>
+            </div>
+        </div>
+    </div>
+</div>
+		
+			<div class="p-banner ">
+			    <div class="banner"  style="background-image: url('/static/xxpt/image/p-banner1.jpg')"></div>
+			    <div class="wal">
+			    	
+			    		<div class="row">
+    						
+				        	    
+				        	    
+				        	        <h2>人工智能学院</h2>
+				        	        <div class="select"><span id="select-name">
+	人工智能学院</span>
+        <div id="select-layer" class="layer">
+        </div>
+    </div>
+
+<script>
+	(function($) {
+		$(document).ready(function() {
+			getYxs();
+		});
+	})(jQuery);
+	
+	function getYxs() {
+		$.ajax({
+			type: 'post',
+			async: false,
+			url: '/publish/infors/getYxs',
+			dataType: 'json',
+			success: function(data) {
+				if (data) {
+					var html = '';
+					$.each(data,function(key,values){
+						html += '<dl><dt>'+key+'</dt>';
+					    $(values).each(function(){
+					    	var obj = $(this)[0];
+					    	var curMenu = 's02';
+					    	if(curMenu == 's05'){
+					    		html += '<dd><a href="'+getYxsUrl(obj.yxsdm)+'">'+obj.yxsmc+' '+obj.yxsywmc+'</a></dd>';
+					    	}else{
+					    		html += '<dd><a href="'+getYxsUrl(obj.yxsdm)+'">'+obj.yxsmc+'</a></dd>';
+					    	}
+					    });
+					    html += '</dl>';
+					});
+					$('#select-layer').html(html);
+				}
+			}
+		});
+	}
+	
+	function getYxsUrl(yxsdm) {
+		return '/publish/s02/s0201/list?yxsdm='+yxsdm;
+	}
+</script>
+				        	    
+				        	
+				        </div>
+			    	
+			        <div class="g-nav">
+	<form action="" method="post" id="listForm">
+    	<input type="hidden" id="pageNoInput" name="pageNo" value="">
+    	<input type="hidden" name="pageSize" value="20">
+    </form>
+    <ul id="menu">
+        <li>
+            <a href="javascript:void(0);" class="name on" data-val="s02">硕士招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s03">博士招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s01">推免招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s04">港澳台招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s05">International Admissions<span>国际招生</span></a>
+        </li>
+    </ul>
+</div>
+			        
+			        <div class="curr">
+	<a href="/publish/infors">首页</a><em>→</em>
+	<a href="/publish/infors?yxsdm=094">人工智能学院</a><em>→</em>
+	<a href="/publish/s02/s0201/list?yxsdm=094">
+		硕士招生</a><em>→</em>
+	<a href="/publish/s02/s0201/list?yxsdm=094">
+		通知公告</a>
+</div>
+			    </div>
+			</div>
+		
+		
+	
+		<div class="wal page-row">
+		    <link rel="stylesheet" href="/static/assets/css/font-awesome.min.css">
+   	<link rel="stylesheet" href="/static/xxpt/css/accordion.css"/>
+    <script src="/static/assets/js/bootstrap.min.js"></script>
+	
+	<style>
+		.notallowed {cursor: not-allowed;}
+		.header{background-color:#fff;box-shadow:0 2px 28px rgba(58,59,69,.15);margin-bottom:2rem;margin-top:0px}.panel-body{padding:15px}.panel-body>p{margin-bottom:0}.detail-content{padding-bottom:0;overflow-y:auto;max-width:1200px;margin:0 auto;padding-top:20px;color:#6A7B8C}.accordion-style1.panel-group .panel-heading .accordion-toggle{line-height:1.5}
+	    .english-chinese-title{font-size: 15px;margin-top: -20px;margin-bottom: -15px;}
+	    .english-title{font-size: 20px;margin-top: -20px;margin-bottom: -15px;font-weight: bold;}
+	</style>
+	
+     
+	     <div class="side-nav pc-show">
+	        <div class="list">
+	            <ul class="xxlb">
+	                <li><a href="javascript:void(0);" class="on" data-val="01">
+	                    
+	                         
+	                         通知公告
+	                    
+	                    </a>
+	                </li>
+	                <li><a href="javascript:void(0);"  data-val="02">
+	                	
+	                         
+	                         招生简章
+	                    
+	                    </a>
+	                </li>
+	                <li><a href="javascript:void(0);"  data-val="03">
+	               		 
+	                         
+	                         招生目录
+	                     
+	                   </a>
+	                </li>
+	                <li><a href="javascript:void(0);"  data-val="04">
+	                     
+	                         
+	                         常见问题
+	                     
+	                    </a>
+	                </li>
+	            </ul>
+	        </div>
+	        <div class="img">
+	        	<ul>
+	        		
+	        		
+		                    
+		                    
+				                <li><a href="/robot/index" target="_blank" rel="noopener"><img src="/static/xxpt/image/img352.png" alt=""></a></li>
+		                    
+		                
+	            </ul>
+	        </div>
+	    </div>
+     
+    <div class="w965">
+    	
+	        <div class="phone-nav2 phone-show">
+	            <ul class="xxlb">
+	                <li><a href="javascript:void(0);" class="on" data-val="01">通知公告</a></li>
+	                <li><a href="javascript:void(0);"  data-val="02">招生简章</a></li>
+	                <li><a href="javascript:void(0);"  data-val="03">招生目录</a></li>
+	                <li><a href="javascript:void(0);"  data-val="04">常见问题</a></li>
+	            </ul>
+	        </div>
+    	
+    	
+	        <div class="p-title pc-show">
+	            <h2>
+	            	
+	            		通知公告
+	            		
+	            		
+	            		
+	            	
+	            </h2>
+	        </div>
+    	
+        
+        
+        	
+        	
+        	
+        		
+		        	
+		        		<div class="no-data">暂无数据</div>
+		        	
+		        	
+		        
+        	
+        
+        
+    </div>
+     
+	<script type="text/javascript">
+		$(document).ready(function(){
+			
+			$('#content a').click(function() {
+				var curKslb = $('#menu li a[class*=on]').attr('data-val');
+				var curXxlb = $('ul.xxlb li a[class*=on]').attr('data-val');
+				var val = $(this).attr('data-val');
+				var zslx = $(this).attr('data-zslx');
+				if (val) {
+					//$('#xxbm').val(val)
+					//$('#detailForm').attr('action', '/publish/'+curKslb+'/'+ curKslb + curXxlb +'/detail');
+					//$('#detailForm').submit();
+					
+			    		
+			    		
+			    		
+			    			var newWindow = window.open('/publish/'+curKslb+'/'+ curKslb + curXxlb +'/detail/'+val+'?yxsdm=094');	
+			    		
+			    	
+					newWindow.opener = null;
+				}
+				
+			});
+			
+		});
+			
+		/*使用enter查询列表  */
+	    $(document).keydown(function (event) {
+	    	if (event.keyCode == 13) {
+	    		var toPage = parseInt($('#toPage').val());
+	    		if (toPage > 0 && toPage <= parseInt($('#totalPage').text())) {
+		    		$('#pageNoInput').val(toPage);
+		    		$("#listForm").submit();
+	    		}
+	    	}
+	    });
+		
+		// 上一页
+		function pre() {
+			$('#pageNoInput').val(parseInt($('.p-num a[class*=on]').text()) - 1);
+			$('#listForm').submit();
+		}
+		
+		// 下一页
+		function next() {
+			$('#pageNoInput').val(parseInt($('.p-num a[class*=on]').text()) + 1);
+			$('#listForm').submit();
+		}
+		
+		$('.p-num-item').click(function() {
+			$('#pageNoInput').val($(this).text());
+    		$("#listForm").submit();
+		});
+		
+		
+		
+	</script>
+		</div>
+	
+		<div class="g-foot">
+    <div class="wal">
+        <div class="msg">
+		    
+				            清华大学研究生招生办公室（境内）：010-62782192  yjszb@tsinghua.edu.cn<br>
+				            清华大学研究生招生办公室（港澳台及国际）：010-62781380　grad@tsinghua.edu.cn
+		       </div>
+        <div class="msg">Copyright © 2021 All rights reserved. 清华大学 版权所有</div>
+    </div>
+</div>
+	</body>
+	<script type="text/javascript">
+		$(document).ready(function(){
+			var curXxlb = sessionStorage.getItem("curXxlb");
+			
+			$('#menu li a').click(function() {
+				$(this).addClass('on');
+				$(this).parent().siblings().find('a').removeClass('on');
+				
+				var curKslb = $('#menu li a[class*=on]').attr('data-val');
+				if (curKslb != 'sy') {
+					$('#listForm').attr('action', '/publish/'+curKslb+'/'+ curKslb +'01/list?yxsdm=094');
+					$('#listForm').submit();
+				}
+			});
+			
+			
+			$('ul.xxlb li a').click(function() {
+				$(this).addClass('on');
+				$(this).parent().siblings().find('a').removeClass('on');
+				
+				var curKslb = $('#menu li a[class*=on]').attr('data-val');
+				var curXxlb = $(this).attr('data-val');
+				sessionStorage.setItem("curXxlb", curXxlb);
+				
+				$('#listForm').attr('action', '/publish/'+curKslb+'/'+ curKslb + curXxlb+'/list?yxsdm=094');
+				$('#listForm').submit();
+			});
+			
+		});
+		
+	</script>
+</html>

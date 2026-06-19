@@ -1,0 +1,20 @@
+search_keywords:
+  common:
+    - 招生专业目录
+    - 推免
+    - 夏令营
+    - 预推免
+    - 复试录取实施细则
+    - 复试名单
+    - 拟录取名单
+    - 导师
+    - 实验室
+  tsinghua:
+    queries:
+      - "site:yz.tsinghua.edu.cn 清华大学 2026 硕士研究生招生专业目录"
+      - "site:yz.tsinghua.edu.cn 清华大学 2026 硕士研究生招生专业目录 推荐免试"
+      - "site:tsinghua.edu.cn 清华大学 计算机科学与技术系 2026 硕士推免生考核及录取办法"
+      - "site:tsinghua.edu.cn 清华大学 深圳国际研究生院 2026 招生专业目录"
+      - "site:tsinghua.edu.cn 清华大学 人工智能学院 招生"
+      - "site:tsinghua.edu.cn 清华大学 软件学院 2026 招生"
+      - "site:tsinghua.edu.cn 清华大学 自动化系 2026 招生"

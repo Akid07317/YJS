@@ -1,0 +1,253 @@
+
+
+
+
+
+
+<!DOCTYPE HTML>
+<html>
+	<head>
+	    <meta charset="utf-8">
+	    <meta name="viewport" content="width=device-width,user-scalable=no, initial-scale=1">
+	    <meta name="format-detection" content="telephone=no"/>
+	    <meta name="renderer" content="webkit" />
+	    <title>综合信息平台</title>
+		
+
+
+
+
+
+
+<link href="/static/xxpt/css/main.css?1.0.5" rel="stylesheet">
+<link rel="stylesheet" href="/static/xxpt/js/swiper/swiper-3.4.2.min.css">
+<script type="text/javascript" src="/static/xxpt/js/jquery-3.6.0.min.js"></script>
+<script defer src="/static/xxpt/js/main.js?1.0.5"></script>
+<script type="text/javascript" src="/static/xxpt/js/TweenMax.min.js"></script>
+<script type="text/javascript" src="/static/xxpt/js/swiper/swiper-3.4.2.jquery.min.js"></script>
+
+
+	</head>
+	<body>
+		<div class="g-headD"></div>
+<div class="g-head">
+    <div class="wal">
+        <a href="/publish/infors" class="logo"></a>
+        <div class="side">
+            <ul>
+                <li class="li_01">
+                   <a href="/index"> 网上报名
+                       </a></li>
+                <li class="li_02">
+                   <a href="https://yz.tsinghua.edu.cn">清华大学研究生招生网
+                       </a></li>
+                </ul>
+        </div>
+        <div class="navA">
+            <span>&#xe601;</span>
+            <span>&#xe61d;</span>
+        </div>
+        <div class="phone-nav">
+            <div class="list">
+                <ul>
+                    <li>
+                        <a href="/publish/s02/s0201/list" class="name">硕士招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s03/s0301/list" class="name on">博士招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s01/s0101/list" class="name">推免招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s04/s0401/list" class="name">港澳台招生</a>
+                    </li>
+                    <li>
+                        <a href="/publish/s05/s0501/list" class="name">国际招生<span>International Admissions</span></a>
+                    </li>
+                </ul>
+            </div>
+            <div class="foot">
+               <ul>
+	               <li class="li_01"><a href="">网上报名</a></li>
+	               <li class="li_02"><a href="https://yz.tsinghua.edu.cn">清华大学研究生招生网 </a></li>
+	               <li class="li_03"><a href="/robot/index" target="_blank" rel="noopener">智能客服</a></li>
+	           </ul>
+            </div>
+        </div>
+    </div>
+</div>
+		
+		<div class="p-banner ">
+		    <div class="banner"  style="background-image: url('/static/xxpt/image/p-banner1.jpg')"></div>
+		    <div class="wal">
+		    	
+		    		<div class="row">
+    					<h2>清华大学深圳国际研究生院</h2>
+		    			<div class="select"><span id="select-name">
+	清华大学深圳国际研究生院</span>
+        <div id="select-layer" class="layer">
+        </div>
+    </div>
+
+<script>
+	(function($) {
+		$(document).ready(function() {
+			getYxs();
+		});
+	})(jQuery);
+	
+	function getYxs() {
+		$.ajax({
+			type: 'post',
+			async: false,
+			url: '/publish/infors/getYxs',
+			dataType: 'json',
+			success: function(data) {
+				if (data) {
+					var html = '';
+					$.each(data,function(key,values){
+						html += '<dl><dt>'+key+'</dt>';
+					    $(values).each(function(){
+					    	var obj = $(this)[0];
+					    	var curMenu = 's02';
+					    	if(curMenu == 's05'){
+					    		html += '<dd><a href="'+getYxsUrl(obj.yxsdm)+'">'+obj.yxsmc+' '+obj.yxsywmc+'</a></dd>';
+					    	}else{
+					    		html += '<dd><a href="'+getYxsUrl(obj.yxsdm)+'">'+obj.yxsmc+'</a></dd>';
+					    	}
+					    });
+					    html += '</dl>';
+					});
+					$('#select-layer').html(html);
+				}
+			}
+		});
+	}
+	
+	function getYxsUrl(yxsdm) {
+		return '/publish/s02/s0201/list?yxsdm='+yxsdm;
+	}
+</script>
+		    		</div>
+		    	
+		        <div class="g-nav">
+	<form action="" method="post" id="listForm">
+    	<input type="hidden" id="pageNoInput" name="pageNo" value="">
+    	<input type="hidden" name="pageSize" value="20">
+    </form>
+    <ul id="menu">
+        <li>
+            <a href="javascript:void(0);" class="name on" data-val="s02">硕士招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s03">博士招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s01">推免招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s04">港澳台招生</a>
+        </li>
+        <li>
+            <a href="javascript:void(0);" class="name " data-val="s05">International Admissions<span>国际招生</span></a>
+        </li>
+    </ul>
+</div>
+		        
+		        <div class="curr">
+	<a href="/publish/infors">首页</a><em>→</em>
+	<a href="/publish/infors?yxsdm=599">清华大学深圳国际研究生院</a><em>→</em>
+	<a href="/publish/s02/s0201/list?yxsdm=599">
+		硕士招生</a><em>→</em>
+	<a href="/publish/s02/s0201/list?yxsdm=599">
+		通知公告</a>
+</div>
+		    </div>
+		</div>
+	
+		<div class="wal notice-show">
+		    <div class="side">
+		
+	        <div class="time">
+	            <b>19</b>
+	            <div>2026.03</div>
+	        </div>
+		
+        <!-- <div class="share">
+            <div class="name">分享</div>
+            <dl>
+                <dd><a href="javascript:" class="iconfont">&#xe61a;</a>
+                    <div class="layer"><img src="image/ewm.jpg" alt=""></div>
+                </dd>
+                <dd><a href="" class="iconfont">&#xe600;</a></dd>
+            </dl>
+        </div> -->
+    </div>
+    <h1 class="title">清华大学深圳国际研究生院2026年电子信息（人工智能）硕士统招生复试录取实施细则</h1>
+
+	
+		
+		
+			<div class="article-title">
+		        <div class="container-fluid">
+		            <div class="article-info">
+		            	
+		            	
+		            		<span>发布者：
+		            		清华大学深圳国际研究生院</span>
+		            	
+		            	
+		            	
+		                <span>发布日期：
+		                2026-03-19</span>
+		                <span>浏览量：
+		                3455</span>
+		            </div>
+		        </div>
+		    </div>
+		    <div class="container-fluid">
+		        <div class="article-content">
+		        	
+	            		
+	            		
+	            			<div class="content">
+									<p style="margin-top: 5px; text-align: center;"><strong><span style="font-family: 黑体;font-size: 24px">清华大学<strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-family: 黑体; font-size: 24px;">深圳国际研究生院</span></strong>2026年</span></strong></p><p style="text-align: center;"><span style="font-family: 黑体; font-size: 24px; font-weight: 700; text-align: center; text-wrap-mode: wrap;">电子信息（人工智能）</span></p><p style="text-align: center;"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-family: 黑体; font-size: 24px;">硕士统招生复试录取实施细则</span></strong></p><p><strong style="font-family: 仿宋, FangSong; text-wrap-mode: wrap;"><span style="font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">1.</span></strong><strong style="font-family: 仿宋, FangSong; text-wrap-mode: wrap;"><span style="font-size: 9px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">&nbsp;</span><span style="background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial; font-size: 21px;">各专业（项目）入围复试分数线</span></strong></p><table data-sort="sortDisabled"><tbody><tr class="firstRow"><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">专业代码和名称</span></strong></td><td width="143" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">研究方向代码和名称</span></strong></td><td width="24" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">总分</span></strong></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">政治</span></strong></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">外语</span></strong></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">业务课1</span></strong></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><strong style="text-align: center; text-wrap-mode: wrap;"><span style="font-size: 18px; font-family: FangSong;">业务课2</span></strong></td></tr><tr><td width="85" valign="middle" rowspan="3" colspan="1" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><p style="text-indent: 0em; text-wrap-mode: wrap; text-align: center;"><span style="font-size: 18px; font-family: FangSong;">085400</span></p><p style="text-indent: 0em; text-wrap-mode: wrap; text-align: center;"><span style="font-size: 18px; font-family: FangSong;">电子信息</span></p></td><td width="144" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">03人工智能项目</span></td><td width="24" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">330</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">55</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">60</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">95</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">85</span></td></tr><tr><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">03人工智能项目（退役大学生士兵专项硕士研究生招生计划）</span></td><td width="144" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">320</span></td><td width="24" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">55</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">60</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">95</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">85</span></td></tr><tr><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">03人工智能项目（少数民族高层次骨干人才计划）</span></td><td width="144" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">320</span></td><td width="24" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">55</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">60</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">95</span></td><td width="85" valign="middle" height="36" style="border-color: rgb(0, 0, 0); word-break: break-all; border-width: 1px; border-style: solid;" align="center"><span style="font-family: FangSong; font-size: 18px; text-align: center; text-wrap-mode: wrap;">85</span></td></tr></tbody></table><p><br/></p><p style="margin-top: 5px; margin-bottom: 5px; line-height: 24px;"><span style="font-family: 仿宋, FangSong;"><strong><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">2.</span></strong><strong><span style="font-family: 仿宋, FangSong; font-size: 9px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">&nbsp;</span></strong><strong><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">总成绩计算办法和排序规则</span></strong></span></p><p style="text-indent: 2em;"><strong><span style="font-size: 18px; font-family: FangSong;">[总成绩计算办法]</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">（1）总成绩（满分1000）=初试成绩（满分500）+复试笔试成绩（满分100）× 0.5 + 复试面试成绩（满分100）×4.5</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">（2）二等功免初试考生总成绩(满分1000分)=复试成绩(满分500分)<span style="font-family: FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">×</span>2</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">其中:复试成绩(满分500分)=复试笔试成绩(满分100)<span style="font-family: FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">×</span>0.5+复试面试成绩(满分100)<span style="font-family: FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">×</span>4.5</span></p><p style="text-indent: 2em;"><strong style="text-indent: 2em; text-wrap-mode: wrap;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">[排序规则]</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">根据总成绩由高到低排序。总成绩相同者，依次根据复试面试成绩、初试业务课 1 成绩、初试业务课 2 成绩等排序，确定拟录取名单。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;"><br/></span></p><p><span style="font-family: 仿宋, FangSong;"><strong><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">3.</span></strong><strong><span style="font-family: 仿宋, FangSong; font-size: 9px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">&nbsp;&nbsp;</span></strong><strong><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">组织形式</span></strong></span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">资格审查与复试均为线下举行，本项目对复试现场进行全程的录音录像。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;"><br/></span></p><p><span style="font-family: 仿宋, FangSong;"><strong><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">4. 缴纳复试费</span></strong></span></p><p style="text-indent: 2em;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">考生须在复试前登录“清华大学研究生申请服务系统”缴纳100元复试费。缴费后因各种原因未参加复试者，已支付的复试费不退。</span></p><p><span style="font-family: 仿宋, FangSong;"><strong style="text-wrap: wrap;"><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;"><br/></span></strong></span></p><p><span style="font-family: 仿宋, FangSong;"><strong style="text-wrap: wrap;"><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">5. 具体安排</span></strong></span></p><p><strong><span style="font-family: 仿宋, FangSong; font-size: 18px;">（1）资格审查</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">3月24日周二13:00—18:00（具体时间另行邮件通知）：在清华大学深圳国际研究生院信息楼【<span style="font-family: FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">1813室</span>】对复试考生逐一进行现场资格审查。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">考生在资格审查前登录我校研究生申请服务系统以电子文档形式提交有效二代居民身份证、学历学位证书（应届生提供学生证）、大学期间成绩单原件或档案中成绩单复印件（加盖档案单位红章）、考生诚信承诺书，以及考生自述（包括政治表现、外语水平、业务和科研能力、研究计划等）。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">以下材料请合成一个PDF，首页附目录，写明材料清单后上传：<br/>&nbsp; &nbsp;个人简历，学科研究方向志愿，外语水平、专业水平证明（学术论文，专利申请等）等各类获奖证明（请按奖项等级从高到底排列）</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">退役大学生士兵计划考生除以上材料还须提交《入伍批准书》和《退出现役证》（限士兵）。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">“少数民族高层次骨干人才计划”考生需提交《少数民族高层次骨干人才计划考生登记表》</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">未进行资格审查或资格审查未通过的考生一律不予录取。不论是否录取，所交材料（含成绩单）一律不予退还。</span></p><p style="text-indent: 0em;"><strong><span style="font-size: 18px; font-family: FangSong;">（2）复试安排</span></strong></p><p style="text-indent: 2em;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">复试包含笔试、面试（含外语听力与口语测试），请考生提前30分钟到考场外候场。</span></p><p style="text-indent: 2em;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">复试安排：2026年3月25日（周三） 8:00-19:00 现场面试（具体顺序另行通过邮件通知）</span></p><p style="text-indent: 2em;"><span style="font-family:仿宋, FangSong"><span style="font-size: 18px;">复试地点：清华大学深圳国际研究生院 信息楼【<span style="font-family: 仿宋, FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">1401</span>】和<span style="font-family: 仿宋, FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">【</span>1813<span style="font-family: 仿宋, FangSong; font-size: 18px; text-indent: 32px; text-wrap-mode: wrap;">】</span>会议室。</span></span></p><p><br/></p><p style="margin-top: 5px; margin-bottom: 5px; line-height: 24px;"><span style="font-family: 仿宋, FangSong;"><strong><span style="font-family: 仿宋, FangSong; font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">6. 注意事项</span></strong></span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">（1）每位考生的复试时间为25分钟，流程及考核要点如下:</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">a.第一部分</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;"><span style="font-family: 仿宋; font-size: 13.5pt;">笔试：笔试在面试中进行，</span>考生将从题库中随机抽取一套题作答，重点考核其在人工智能领域运用专业知识分析和解决问题的能力，以及展现的逻辑思维与学习潜力。</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">b.第二部分</span></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">面试：请考生准备个人自述3分钟，包括个人学习情况、实践活动与获奖、学术成果、特长爱好、人际关系、对报考专业的科研了解情况等，考核内容包括教育背景、科研经历、思想状况、对本学科发展动态的了解以及在本专业领域发展的潜力、思维的敏锐性、逻辑思维能力、语言表达能力、专业基础知识、相关实践能力等。英语能力测试在面试过程中进行，以现场翻译或回答英文提问的方式考核。全面、综合地考核学生的素质和能力。</span></p><p style="text-indent: 2em;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">（2）考生应在我院系规定时间，按照指定的方式（地点），按照《清华大学研究生招生复试（综合考核）考场规则》，参加所有复试考核环节。</span></p><p style="text-indent: 2em;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">（3）考生参加复试前务必登录清华大学研招网（http://yz.tsinghua.edu.cn）“政策法规”栏目提前学习《国家教育考试违规处理办法》与《清华大学研究生招生复试（综合考核）考场规则》，保证对复试相关政策法规充分知情了解。</span></p><p style="text-indent: 2em;"><span style="font-family: 仿宋, FangSong; font-size: 18px;">（4）请保持通信方式畅通，及时查看短信/邮箱，关注我院系的通知。</span></p><p><strong style="text-wrap-mode: wrap; font-family: 仿宋, FangSong;"><span style="font-size: 21px; background-image: initial; background-position: initial; background-size: initial; background-repeat: initial; background-attachment: initial; background-origin: initial; background-clip: initial;">7. 计划调整情况</span></strong></p><p style="text-indent: 2em;"><span style="font-size: 18px; font-family: FangSong;">2026年将电子信息-人工智能项目（代码：085400-03）招生计划调整为32个</span></p>
+						    </div>
+	            		
+	            	
+		            
+		        </div>
+		    </div>
+		</div>
+	
+		<div class="g-foot">
+    <div class="wal">
+        <div class="msg">
+		    
+				            清华大学研究生招生办公室（境内）：010-62782192  yjszb@tsinghua.edu.cn<br>
+				            清华大学研究生招生办公室（港澳台及国际）：010-62781380　grad@tsinghua.edu.cn
+		       </div>
+        <div class="msg">Copyright © 2021 All rights reserved. 清华大学 版权所有</div>
+    </div>
+</div>
+	</body>
+	<script type="text/javascript">
+		$(document).ready(function(){
+			var curXxlb = sessionStorage.getItem("curXxlb");
+			
+			$('#menu li a').click(function() {
+				$(this).addClass('on');
+				$(this).parent().siblings().find('a').removeClass('on');
+				
+				var curKslb = $('#menu li a[class*=on]').attr('data-val');
+				if (curKslb != 'sy') {
+					$('#listForm').attr('action', '/publish/'+curKslb+'/'+ curKslb +'01/list?yxsdm=599');
+					$('#listForm').submit();
+				}
+			});
+			
+		});
+		
+	</script>
+</html>

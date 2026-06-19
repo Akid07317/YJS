@@ -1,0 +1,51 @@
+# Parse Log
+
+## 2026-06-17
+
+- Created baseline CSV schemas.
+- Pending structured extraction from first-batch Tsinghua official sources.
+- Wrote first structured Tsinghua rows into `sources_index.csv`, `admissions_master.csv`, `recommendation_master.csv`, and `unresolved_items.csv`.
+- Kept `exam_master.csv` and `tutor_lab_master.csv` unfilled because department-level retest/admission lists and tutor pages were not fully parsed in this run.
+- Wrote department-level `CS 2026` regular-exam retest data into `exam_master.csv`.
+- Added project-level recommendation records for SIGS AI LMSE 计算机技术 大数据技术与工程 and IIIS 2026 recommendation assessment.
+- Expanded `sources_index.csv` and `evidence_files.csv` with second-batch official HTML and PDF evidence plus SHA256 fingerprints.
+- Revised `unresolved_items.csv` to separate already-confirmed retest-rule findings from still-missing public lists.
+- Rewrote `reports/01_tsinghua.md` to reflect the second-round evidence state.
+- Added school-level evidence showing that the current public-info and master regular-exam pages do not display a 2026 master final-admission public list.
+- Added a `2025` CS cross-year exam sample into `exam_master.csv`.
+- Added `2026` SIGS regular-exam rows into `exam_master.csv` for AI LMSE CT 大数据技术与工程 and 数据科学和信息技术.
+- Added `0812J3 数据科学和信息技术` into `admissions_master.csv` from the SIGS 2026 official catalog.
+- Refined unresolved items so SIGS now focuses on still-missing public admission-result lists rather than missing retest rules.
+- Added IIIS 2026 港澳台规则页和港澳台拟录取公示页 into `sources_index.csv` and `evidence_files.csv` to mark them as non-mainland categories.
+- Tightened the IIIS unresolved item so the report now distinguishes public 港澳台 notices from still-missing 大陆硕士统招 notices.
+- Added the SIGS `7941` notice-public list as evidence that the academy site currently shows 2026 大纲 调整公告 推免更新 and 咨询方式 but not a 2026 master regular-exam admission-result list.
+- Added the SIGS `7757` master-admissions landing page into the evidence index to show the current official subchannels under `硕士招生` and confirm there is no separate admissions-result channel.
+- Added AI School official `研究生招生` page and the current doctoral-rules detail page into the evidence index to show that the academy-site admissions入口 currently lists only older direct-PhD and doctoral items, not 2026 master notices.
+- Tightened both AI School unresolved items so they now cite both `yzbm` and the academy-site admissions page rather than relying on `yzbm` alone.
+- Corrected the AI School doctoral-rules source year to `2026` after verifying the direct official detail page title and正文 are both `2026年博士生招生综合考核及录取办法`.
+- Added page 2 evidence for the CS admissions list and school-level master regular-exam notice list, which now helps show that older pages have already rolled back to older doctoral or 2024-2025 notice items rather than hidden 2026 master admission-result posts.
+- Added paginated evidence for SIGS `7941` pages 2-4 and `7942` pages 2-7, showing those later pages have already rolled back to older notice years and do not contain hidden 2026 master admission-result posts.
+- Added paginated evidence for IIIS `研究生招生` list pages 2-6, showing the later pages have already rolled back to 2024-2010 content and still do not expose 2026 mainland master regular-exam notices or admit lists.
+- Added AI School `通知公告` pages 1-2 as supporting evidence that the academy-site general notice channel currently contains only 2024 lecture and recruiting items, not 2025 or 2026 master-admissions notices.
+- Added AI School official site-search evidence showing that `招生` currently returns 2025 doctoral items and 2024 summer-camp recap, while `学术交流日` locates a 2026 academic-exchange-day notice whose正文 gives dates and materials but still does not explicitly identify itself as a 2026 master recommendation or regular-exam admissions notice.
+- Added school-level graduate-admissions site-search evidence showing that exact queries for `人工智能学院` and `深圳国际研究生院` still do not surface the missing 2026 mainland master recommendation or regular-exam admit-list pages.
+- Added AI School cross-year comparison evidence showing that the domain does host a `2024年优秀大学生夏令营` page explicitly describing talent selection, while the `2026` academic-exchange-day notice does not explicitly identify itself as a master recommendation or regular-exam admissions rule.
+- Added query-specific AI School site-search evidence showing that `报名成功` only loops back to the 2026 academic-exchange-day notice, `入营` only hits the 2024 summer-camp roundup, and `考核` plus `名单` currently resolve to 2025 doctoral items rather than 2026 master recommendation or regular-exam rules and lists.
+- Added the AI School `学院头条` list page as supporting evidence that the current visible headline channel contains only one 2026 related item, the academic-exchange-day notice itself, and does not visibly expose a later recap or result-type page.
+- Added IIIS official site-search evidence showing that the query `统招` currently resolves to an old `2011级研究生招生公告` rather than a 2026 mainland master regular-exam rule or admit-list page.
+- Added school-level graduate-admissions search evidence showing that exact queries `硕士拟录取名单` and `复试名单`, when executed with the verified official form parameters, still surface only the港澳台拟录取说明 and school-level master retest rules rather than a 2026 mainland master admit-list or retest-name page.
+- Added CS department search evidence showing that exact queries `硕士拟录取名单` and `复试名单` currently resolve mainly to a committee-name page and older doctoral-student news rather than a 2026 master retest-name or admit-list page.
+- Added the school-level `拟录取名单公示期满说明` page as a visibility-risk caveat: at least some admit-list pages are replaced by an expiry explanation after the public period ends, but this does not prove that any specific 2026 master regular-exam list was posted.
+- Added SIGS cross-year comparison evidence showing that the academy site publicly displayed a 2025 scoreline page and a 2025 retest-rules summary page while a 2019 page directly contained a `统招复试名单公示` attachment.
+- Recorded a reproducibility blocker for SIGS site search: the official search-form target endpoint currently returns `Empty reply from server` under read-only curl even though direct notice pages are reachable.
+- Added AI School follow-up search evidence showing that `圆满结束` plus `成功举办` currently collapse to a result state dominated by the 2024 summer-camp closing page and 2025 doctoral items, while `回顾` plus `交流日` collapse to a result state dominated by the 2024 summer-camp notice and a 2025 direct-PhD admit-list page rather than a 2026 academic-exchange-day recap or result page.
+- Added AI School exact-query search evidence showing that `统招` `硕士拟录取名单` and `复试名单` all currently return no-result pages, while `推免` returns a noisy result set that includes the 2026 academic-exchange-day notice but still does not surface a clear 2026 master recommendation rule or list page.
+- Added school-level exact-query search evidence showing that `人工智能学院 硕士拟录取名单` and `人工智能学院 复试名单` also currently return no-result pages on the graduate-admissions site.
+- Added AI School visible-list evidence showing that the full `学院头条` pagination has already rolled back from the single 2026 academic-exchange-day notice to 2025 page-2 items and 2024 page-3 items, while `新闻动态` pages 1-2 also contain only 2025 and 2024 news items rather than a 2026 follow-up or admissions-result page.
+- Added SIGS school-level exact-query evidence showing that project-specific searches for `深圳国际研究生院 人工智能 拟录取名单` `深圳国际研究生院 计算机技术 拟录取名单` `深圳国际研究生院 数据科学和信息技术 拟录取名单` and `深圳国际研究生院 复试名单` all currently return no-result pages.
+- Refined the SIGS technical blocker: the official academy-side search interface now fails as `SSL_ERROR_SYSCALL` over `https`, while the `http` fallback still returns `Empty reply from server`.
+- Added school-level exact-query evidence showing that `计算机科学与技术系 硕士拟录取名单` `计算机科学与技术系 复试名单` `交叉信息研究院 硕士拟录取名单` and `交叉信息研究院 复试名单` also currently return no-result pages on the graduate-admissions site.
+- Added reproducible IIIS site-search evidence showing that exact query `统招` preserves the query value and resolves to an old `2011级研究生招生公告`, while exact queries `硕士拟录取名单` and `复试名单` both collapse to the same result state whose only relevant admissions item is the 2026 港澳台拟录取名单公示.
+- Corrected the interpretation of several school-level graduate-admissions exact-query pages: the `AI School / SIGS / CS / IIIS` query pages checked this round do not show explicit no-result text, but instead fall back to the graduate-admissions site's generic search landing page or promo-module page without any target 2026 master list item.
+- Added SIGS school-level exact-query evidence for `大模型科学与工程` `大数据技术与工程` and `电子信息 人工智能` variants; these query pages also collapse to the same generic school-level landing state and still do not expose a 2026 regular-master retest-name or admit-list page.
+- Recorded a reproducibility note for the school-level search form itself: accurate replay requires the site's `POST + base64` behavior, and naive `GET` parameter reconstruction can silently return a generic landing page that is not a valid exact-query result interpretation.
